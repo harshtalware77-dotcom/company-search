@@ -40,7 +40,14 @@
         const d = distance(w, v);
         if (d <= limit && d < bestCost) { best = i; bestCost = d; }
       });
-      if (best < 0) return null;
+      if (best < 0) {
+        // Try joined words or the start of any word after normal matches.
+        const joined = q.join('');
+        if (joined.length >= 3 && (n.join('').startsWith(joined) ||
+            (q.length === 1 && n.some(word => word.startsWith(joined)))))
+          return {rank: 6, fuzzy: false};
+        return null;
+      }
       used.add(best); cost += bestCost; fuzzy ||= bestCost > 0;
     }
     return {rank: fuzzy ? 5 : 4, fuzzy, cost, extra: n.length - q.length};

@@ -17,4 +17,13 @@ assert.deepEqual(search(rows,'r').map(h => h.source), ['old name']);
 assert.deepEqual(search(rows,'u1').map(h => h.row.company_number), ['U123']);
 assert.deepEqual(search(rows,'12').map(h => h.row.company_number), ['U123']);
 assert.equal(search(rows,'st').some(h => h.fuzzy), false);
+const textiles = [
+  {company_number:'U001', name:'Chandika Textiles Private Limited', old_name:''},
+  {company_number:'U002', name:'Textil Private Limited', old_name:''},
+  {company_number:'U003', name:'Textile Works Limited', old_name:''}
+];
+assert.equal(search(textiles,'Chandikatextiles')[0].row.company_number, 'U001');
+assert.deepEqual(search(textiles,'Textil').map(h => h.row.company_number), ['U002','U003','U001']);
+assert.equal(search(textiles,'Chandikatextiles')[0].rank, 6);
+assert.equal(search(textiles,'Textil').at(-1).rank, 6);
 console.log('Search tests passed');
