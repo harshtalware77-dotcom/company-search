@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company search | FileSure</title>
+  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="preload" as="image" href="assets/cat-push-1.png">
+  <link rel="preload" as="image" href="assets/cat-push-2.png">
+  <link rel="preload" as="image" href="assets/cat-wave.png">
+  <link rel="preload" as="image" href="assets/cat-shrug.png">
+  <script defer src="search.js?v=2"></script>
+  <script defer src="app.js?v=8"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap brand"><span class="mark" aria-hidden="true">F</span> FileSure <span class="divider"></span><span class="sub">Company records</span></div></header>
+  <main>
+    <section class="search-band">
+    <div class="wrap intro">
+      <p class="eyebrow">Company directory · India</p>
+      <h1>Search company records</h1>
+      <p>Find companies by current name, previous name or company number.</p>
+      <label for="query">Company name or number</label>
+      <div class="searchbox"><span aria-hidden="true">⌕</span><input id="query" type="search" maxlength="160" placeholder="Enter a name or company number" autocomplete="off"><button id="clearQuery" type="button" hidden>Clear</button></div>
+      <div id="searchExamples" class="search-examples" aria-label="Search examples"></div>
+    </div>
+    <div class="mascot-track" id="mascotTrack" aria-hidden="true">
+      <div class="mascot-mover">
+        <img class="mascot-pose push-one" src="assets/cat-push-1.png" alt="">
+        <img class="mascot-pose push-two" src="assets/cat-push-2.png" alt="">
+        <img class="mascot-pose wave" src="assets/cat-wave.png" alt="">
+        <img class="mascot-pose shrug" src="assets/cat-shrug.png" alt="">
+      </div>
+    </div>
+    </section>
+    <div class="wrap directory">
+    <section class="status-section" aria-label="Filter by status">
+      <h2>Company status <span>· All records</span></h2>
+      <div id="statusTiles" class="status-tiles"></div>
+    </section>
+    <section class="workspace" aria-label="Company search results">
+      <aside class="filters">
+        <div class="filterhead"><h2>Filters</h2><button id="clearFilters" type="button">Clear filters</button></div>
+        <label for="state">State</label><select id="state"><option value="">All states</option></select>
+        <label for="status">Status</label><select id="status"><option value="">All statuses</option></select>
+      </aside>
+      <section class="results">
+        <div id="summary" role="status" aria-live="polite">Loading company records…</div>
+        <div id="notice"></div>
+        <div id="cards" role="table" aria-label="Company records"></div>
+        <button id="more" type="button" hidden>Show more results</button>
+      </section>
+    </section>
+    </div>
+  </main>
+  <footer class="wrap">FileSure · Company directory</footer>
+</body>
+</html>

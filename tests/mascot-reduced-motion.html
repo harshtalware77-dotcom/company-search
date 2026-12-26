@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Mascot animation test</title>
+<h1>Mascot animation test</h1>
+<p>This test checks the push frames and applies the reduced-motion CSS rule to a desktop-sized frame.</p>
+<pre id="result">Running…</pre>
+<iframe id="page" src="../index.html" title="Test directory" style="width:1200px;height:900px;border:1px solid"></iframe>
+<script>
+const frame = document.getElementById('page');
+frame.addEventListener('load', async () => {
+  const result = document.getElementById('result');
+  try {
+    const css = await (await fetch('../styles.css')).text();
+    const doc = frame.contentDocument;
+    const view = frame.contentWindow;
+    const query = doc.getElementById('query');
+    query.value = 'Chandika';
+    query.dispatchEvent(new Event('input', {bubbles:true}));
+    const mover = doc.querySelector('.mascot-mover');
+    const frameTwo = doc.querySelector('.push-two');
+    const travel = mover.getAnimations()[0];
+    const frames = frameTwo.getAnimations()[0];
+    if (!travel || !frames) throw new Error('Push animations did not start');
+    travel.pause();
+    frames.pause();
+    travel.currentTime = 0;
+    const start = view.getComputedStyle(mover).left;
+    frames.currentTime = 100;
+    const firstFrame = view.getComputedStyle(frameTwo).opacity;
+    travel.currentTime = 8000;
+    const flipped = view.getComputedStyle(mover).transform;
+    const farEnd = view.getComputedStyle(mover).left;
+    frames.currentTime = 600;
+    const secondFrame = view.getComputedStyle(frameTwo).opacity;
+    travel.currentTime = 15000;
+    const returning = view.getComputedStyle(mover).left;
+    if (firstFrame !== '0' || secondFrame !== '1' || start === farEnd ||
+        returning === farEnd || !flipped.startsWith('matrix(-1'))
+      throw new Error('Push frames or travel did not match expectations');
+    const rule = css.slice(css.indexOf('@media(prefers-reduced-motion:reduce)'));
+    const style = doc.createElement('style');
+    style.textContent = rule.replace('@media(prefers-reduced-motion:reduce)', '@media all');
+    doc.head.append(style);
+    query.value = 'Chandika';
+    query.dispatchEvent(new Event('input', {bubbles:true}));
+    const motion = view.getComputedStyle(doc.querySelector('.mascot-mover')).animationName;
+    const second = view.getComputedStyle(doc.querySelector('.push-two')).visibility;
+    const first = view.getComputedStyle(doc.querySelector('.push-one')).visibility;
+    result.textContent = motion === 'none' && second === 'hidden' && first === 'visible'
+      ? 'PASS — push frames, turn, return and reduced-motion rule.'
+      : 'FAIL — animation: ' + motion + ', first: ' + first + ', second: ' + second;
+  } catch (error) { result.textContent = 'FAIL — ' + error.message; }
+});
+</script>
+</html>
